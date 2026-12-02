@@ -1,0 +1,15 @@
+# Servidor do site na VPS. Os arquivos do build ficam em SITE_ROOT (enviados pelo GitHub Actions).
+# A porta só é publicada em 127.0.0.1: quem expõe o site é o Cloudflare Tunnel.
+#
+# Uso (na VPS, dentro desta pasta):  docker compose up -d
+name: ojoaobr-dev
+
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8081}:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${SITE_ROOT:-/srv/ojoaobr.dev/www}:/srv:ro

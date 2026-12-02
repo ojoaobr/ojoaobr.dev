@@ -1,0 +1,36 @@
+# Servidor de arquivos estáticos do ojoaobr.dev.
+# O HTTPS fica com o Cloudflare Tunnel; aqui é só HTTP na interface local.
+{
+	auto_https off
+	admin off
+}
+
+:80 {
+	# O túnel preserva o Host original: www vira o domínio principal
+	@www host www.ojoaobr.dev
+	redir @www https://ojoaobr.dev{uri} permanent
+
+	root * /srv
+	encode zstd gzip
+
+	# /blog -> /blog/index.html, /pagina -> /pagina.html
+	try_files {path} {path}/index.html {path}.html
+	file_server
+
+	# Assets do Astro têm hash no nome: cache longo
+	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}

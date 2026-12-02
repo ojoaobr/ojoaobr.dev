@@ -1,0 +1,71 @@
+# Build em todo pull request e push; deploy na VPS a cada push na main.
+# Configuração (secrets e chave SSH na VPS): README, seção "Deploy na VPS".
+name: Build e deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx astro check
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: site
+          path: dist/
+          retention-days: 7
+
+  deploy:
+    name: Deploy na VPS
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://ojoaobr.dev
+    # Deploys em fila, nunca em paralelo nem cancelados no meio.
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+
+      - name: Enviar arquivos para a VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key
+          # Na VPS a chave é restrita ao rrsync: só grava dentro da pasta do site.
+          rsync -rlz --delete --delay-updates --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy_key -o BatchMode=yes" \
+            dist/ "$VPS_USER@$VPS_HOST:"
+
+      - name: Conferir o site
+        run: curl -fsS -o /dev/null --retry 5 --retry-delay 5 --retry-all-errors https://ojoaobr.dev/
