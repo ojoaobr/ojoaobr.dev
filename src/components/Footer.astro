@@ -1,0 +1,28 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<footer class="border-t border-ink-200 py-8 text-sm dark:border-ink-50/15">
+  <div class="container-page flex flex-col items-center justify-between gap-3 sm:flex-row">
+    <p>© {new Date().getFullYear()} {profile.name}. {t('footer.built')}</p>
+    <ul class="flex gap-4">
+      {
+        profile.socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer" class="hover:text-accent-700 dark:hover:text-accent-400">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

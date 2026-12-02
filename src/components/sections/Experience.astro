@@ -1,0 +1,73 @@
+---
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { education, experience, skills } from '../../data/profile';
+import { formatMonth } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="experience" class="container-page py-16">
+  <h2 class="section-title">{t('experience.title')}</h2>
+  <ol class="relative space-y-10 border-l border-ink-200 pl-6 dark:border-ink-50/15">
+    {
+      experience.map((job) => (
+        <li class="relative">
+          <span class="absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-accent-500 bg-ink-50 dark:bg-ink-950" />
+          <p class="font-mono text-xs text-ink-500 dark:text-ink-400">
+            {formatMonth(job.start, lang)} — {job.end ? formatMonth(job.end, lang) : t('experience.present')}
+          </p>
+          <h3 class="mt-1 font-semibold">
+            {job.role[lang]} <span class="font-normal text-ink-500 dark:text-ink-400">· {job.company}</span>
+          </h3>
+          {job.via && (
+            <p class="text-xs text-ink-500 dark:text-ink-400">
+              {t('experience.via')} {job.via}
+            </p>
+          )}
+          {job.description && (
+            <ul class="mt-2 list-disc space-y-1 pl-4 text-sm marker:text-ink-400">
+              {job.description[lang].map((d) => <li>{d}</li>)}
+            </ul>
+          )}
+          {job.tech && (
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {job.tech.map((tech) => <li class="tag">{tech}</li>)}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 class="section-title mt-16">{t('skills.title')}</h2>
+  <dl class="grid gap-6 sm:grid-cols-2">
+    {
+      skills.map((s) => (
+        <div>
+          <dt class="text-sm font-semibold text-ink-900 dark:text-ink-100">{s.group[lang]}</dt>
+          <dd class="mt-2 flex flex-wrap gap-1.5">
+            {s.items.map((i) => <span class="tag">{i}</span>)}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2 class="section-title mt-16">{t('education.title')}</h2>
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {
+      education.map((e) => (
+        <li class="rounded-xl border border-ink-200 p-5 dark:border-ink-50/15">
+          <p class="font-mono text-xs text-ink-500 dark:text-ink-400">{e.period}</p>
+          <h3 class="mt-1 font-semibold">{e.school}</h3>
+          <p class="mt-1 text-sm">{e.degree[lang]}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

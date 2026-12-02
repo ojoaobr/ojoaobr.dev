@@ -1,0 +1,33 @@
+---
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { profile } from '../../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="contact" class="container-page py-16 pb-24">
+  <h2 class="section-title">{t('contact.title')}</h2>
+  <div class="rounded-2xl border border-ink-200 p-8 dark:border-ink-50/15">
+    <p class="max-w-xl text-lg">{t('contact.text')}</p>
+    <div class="mt-6 flex flex-wrap items-center gap-4">
+      <a
+        href={`mailto:${profile.email[lang]}`}
+        class="rounded-lg bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-600"
+      >
+        {t('contact.email')}
+      </a>
+      {
+        profile.socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer" class="link text-sm font-medium">
+            {s.label} ↗
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

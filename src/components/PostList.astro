@@ -1,0 +1,35 @@
+---
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+import { formatDate, type Post } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+}
+
+const { lang, posts } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{
+  posts.length === 0 ? (
+    <p class="text-ink-500 dark:text-ink-400">{t('blog.empty')}</p>
+  ) : (
+    <ul class="divide-y divide-ink-200 dark:divide-ink-50/15">
+      {posts.map((post) => (
+        <li class="py-4">
+          <a href={localizePath(lang, `/blog/${post.slug}`)} class="group block">
+            <time datetime={post.data.pubDate.toISOString()} class="font-mono text-xs text-ink-500 dark:text-ink-400">
+              {formatDate(post.data.pubDate, lang)}
+            </time>
+            <h3 class="mt-1 font-semibold transition group-hover:text-accent-700 dark:group-hover:text-accent-400">
+              {post.data.title}
+              {post.data.draft && <span class="tag ml-2">draft</span>}
+            </h3>
+            <p class="mt-1 text-sm">{post.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BlogPostPage from '../../views/BlogPostPage.astro';
+import { getPosts, type Post } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const [posts, translations] = await Promise.all([getPosts('pt'), getPosts('en')]);
+  const translated = new Set(translations.map((p) => p.slug));
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, hasTranslation: translated.has(post.slug) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, hasTranslation } = Astro.props as { post: Post; hasTranslation: boolean };
+---
+
+<BlogPostPage lang="pt" post={post} hasTranslation={hasTranslation} />
