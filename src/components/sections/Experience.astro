@@ -17,7 +17,7 @@ const t = useTranslations(lang);
     {
       experience.map((job) => (
         <li class="relative">
-          <span class="absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-accent-500 bg-ink-50 dark:bg-ink-950" />
+          <span class="absolute top-1.5 -left-[calc(1.5rem+6.5px)] size-3 rounded-full border-2 border-accent-500 bg-ink-50 dark:bg-ink-950" />
           <p class="font-mono text-xs text-ink-500 dark:text-ink-400">
             {formatMonth(job.start, lang)} — {job.end ? formatMonth(job.end, lang) : t('experience.present')}
           </p>
