@@ -22,5 +22,16 @@
     "repo": "https://github.com/ojoaobr/ojoaobr.dev",
     "demo": "https://ojoaobr.dev",
     "order": 2
+  },
+  {
+    "id": "leetcode",
+    "title": "LeetCode",
+    "description": {
+      "pt": "Minhas soluções de problemas do LeetCode em C#, seguindo o NeetCode 150 agrupado por padrão. Cada problema tem uma nota com a ideia, o código, a complexidade e o que eu errei — o objetivo é aprender padrões, não colecionar problemas resolvidos.",
+      "en": "My LeetCode solutions in C#, following the NeetCode 150 grouped by pattern. Each problem has a note with the idea, the code, the complexity and what I got wrong — the goal is to learn patterns, not to collect solved problems."
+    },
+    "tags": ["C#", "Algorithms", "Data Structures"],
+    "repo": "https://github.com/ojoaobr/leetcode",
+    "order": 3
   }
 ]
