@@ -8,17 +8,19 @@ export const profile = {
     en: 'Software Engineer',
   } satisfies Localized,
   tagline: {
-    pt: 'Construo sistemas backend corporativos com C#, .NET e AWS — escaláveis, observáveis e feitos para durar.',
-    en: 'I build enterprise backend systems with C#, .NET and AWS — scalable, observable and built to last.',
+    pt: 'Engenheiro backend C#/.NET especializado em modernização de sistemas legados e serviços de alto volume orientados a eventos, com Kafka, RabbitMQ e AWS.',
+    en: 'C#/.NET backend engineer specializing in legacy modernization and high-volume, event-driven services with Kafka, RabbitMQ and AWS.',
   } satisfies Localized,
   about: {
     pt: [
-      'Sou Engenheiro de Software com 5 anos de experiência em .NET, atualmente desenvolvendo sistemas de backend na maior empresa de aluguel de veículos da América Latina. Trabalho em soluções que sustentam operações críticas de negócio: sistemas de mensageria com RabbitMQ e Kafka para processamento de eventos em alto volume, otimização de bancos SQL e MongoDB, monitoramento com Datadog e modernização de aplicações legadas.',
-      'Comecei como estagiário desenvolvendo frontends em React e evoluí para a engenharia de backend em nível corporativo, aplicando arquitetura limpa, automação e padrões de projeto. Hoje também lidero iniciativas de modernização, como a migração de sistemas de .NET Framework para .NET Core. Gosto de ambientes ágeis e colaboro diariamente com times grandes usando Scrum e GitFlow.',
+      'Sou Engenheiro de Software backend com 5 anos de experiência construindo sistemas críticos na Localiza, a maior locadora de veículos da América Latina. Meu foco é modernizar sistemas legados e construir serviços de alto volume orientados a eventos.',
+      'Evoluí os sistemas de disponibilidade de frota em 3 países, com aumento de 40% na adoção; processo eventos em alto volume com RabbitMQ e Kafka; migrei monólitos para microsserviços (−85% no tempo de integração com o SAP) e liderei a migração de .NET Framework para .NET Core (até −15% no custo de hospedagem). No dia a dia também otimizo SQL Server e MongoDB, cuido da observabilidade com Datadog e corrijo vulnerabilidades críticas.',
+      'Comecei como estagiário em React e evoluí para a engenharia backend corporativa, aplicando Clean e Hexagonal Architecture. Trabalho diariamente com times grandes usando Scrum e GitFlow.',
     ],
     en: [
-      "I'm a Software Engineer with 5 years of .NET experience, currently building backend systems at Latin America's largest car rental company. I work on solutions that power critical business operations: messaging systems with RabbitMQ and Kafka for high-volume event processing, SQL and MongoDB performance tuning, monitoring with Datadog, and modernizing legacy applications.",
-      'I started as an intern building React frontends and grew into enterprise-level backend engineering, applying clean architecture, automation and design patterns. Today I also lead modernization initiatives, such as migrating systems from .NET Framework to .NET Core. I thrive in agile environments, collaborating daily with large teams using Scrum and GitFlow.',
+      "I'm a backend Software Engineer with 5 years building business-critical systems at Localiza, Latin America's largest car rental company. I focus on modernizing legacy systems and building high-volume, event-driven services.",
+      "I've evolved fleet availability systems across 3 countries, growing adoption by 40%; I process high-volume events with RabbitMQ and Kafka; I migrated monoliths to microservices (−85% SAP integration time) and led the move from .NET Framework to .NET Core (up to −15% hosting cost). Day to day I also tune SQL Server and MongoDB, own observability with Datadog and remediate critical security vulnerabilities.",
+      'I started as a React intern and grew into enterprise backend engineering, applying Clean and Hexagonal Architecture. I work daily with large teams using Scrum and GitFlow.',
     ],
   } satisfies Localized<string[]>,
   location: { pt: 'Belo Horizonte, MG — Brasil', en: 'Belo Horizonte, MG — Brazil' } satisfies Localized,
@@ -40,6 +42,18 @@ export type Experience = {
   tech?: string[];
 };
 
+export const volunteering: { org: string; role: Localized; start: string; end?: string; description: Localized }[] = [
+  {
+    org: 'Acelera Hub',
+    role: { pt: 'Participante voluntário · Grupo de estudos', en: 'Volunteer member · Study group' },
+    start: '2026-03',
+    description: {
+      pt: 'Grupo de estudos sobre tecnologias emergentes. Dedico parte do meu tempo livre a estudar, construir projetos pessoais e trocar conhecimento com outros desenvolvedores.',
+      en: 'Study group on emerging technologies. I spend part of my free time learning, building personal projects and sharing knowledge with other developers.',
+    },
+  },
+];
+
 export const experience: Experience[] = [
   {
     company: 'Localiza',
@@ -48,23 +62,21 @@ export const experience: Experience[] = [
     start: '2023-11',
     description: {
       pt: [
-        'Liderei a evolução dos sistemas de disponibilidade da frota em 3 países da América Latina, aumentando em 40% a adesão aos sistemas de cálculo de disponibilidade.',
-        'Desenvolvi um cockpit que centraliza as informações do time de negócio para a tomada de decisões, unificando 4 sistemas paralelos em 1.',
-        'Liderei uma equipe recém-formada na migração de sistemas de .NET Framework para .NET Core, melhorando o desempenho de processamento e reduzindo em até 15% os custos de hospedagem.',
-        'Participei de decisões de arquitetura na modernização de sistemas legados, com foco em desempenho e manutenibilidade, resultando em 25% de ganho de eficiência nos serviços.',
-        'Corrigi um alto volume de vulnerabilidades críticas, aumentando a segurança e a conformidade das aplicações.',
+        'Liderei a evolução dos sistemas de disponibilidade da frota em 3 países da América Latina, aumentando em 40% a adoção dos sistemas de cálculo de disponibilidade.',
+        'Liderei 4 desenvolvedores na migração de grandes monólitos .NET Framework para microsserviços .NET Core, definindo a abordagem de migração, aplicando Hexagonal Architecture e SOLID e dando direcionamento técnico ao time — com até 15% menos custo de hospedagem e 25% de ganho de eficiência nos serviços.',
+        'Projetei e entreguei um cockpit de decisão que unificou 4 sistemas paralelos em 1, usado por 14 pessoas do time de produto e poupando cerca de 40 minutos por pessoa por dia (~9 horas diárias do time).',
+        'Corrigi vulnerabilidades de segurança de diversas severidades, incluindo críticas, em várias aplicações de produção, fortalecendo a segurança e a conformidade.',
         'Automatizei um fluxo de processamento manual, poupando até 1 hora diária do time de negócio.',
       ],
       en: [
         'Led the evolution of fleet availability systems across 3 Latin American countries, increasing adoption of the availability calculation systems by 40%.',
-        'Built a cockpit that centralizes information for the business team’s decision-making, consolidating 4 parallel systems into 1.',
-        'Led a newly formed team migrating systems from .NET Framework to .NET Core, improving processing performance and cutting hosting costs by up to 15%.',
-        'Took part in architecture decisions for legacy modernization, focused on performance and maintainability, delivering a 25% gain in service efficiency.',
-        'Fixed a high volume of critical vulnerabilities, strengthening application security and compliance.',
+        'Led 4 developers migrating large .NET Framework monoliths to .NET Core microservices — defining the migration approach, applying Hexagonal Architecture and SOLID, and providing technical guidance — yielding up to 15% lower hosting costs and 25% efficiency gains in services.',
+        'Designed and delivered a decision cockpit consolidating 4 parallel systems into 1, used by 14 people on the product team and saving about 40 minutes per person per day (~9 hours of team time daily).',
+        'Remediated security vulnerabilities of varying severity, including critical ones, across multiple production applications, strengthening security posture and compliance.',
         'Automated a manual processing workflow, saving the business team up to 1 hour per day.',
       ],
     },
-    tech: ['C#', '.NET Core', 'RabbitMQ', 'Kafka', 'Amazon EKS', 'Datadog', 'Azure DevOps'],
+    tech: ['C#', '.NET Core', '.NET Framework', 'AWS (EKS)', 'Docker', 'Kafka', 'RabbitMQ', 'SQL Server', 'MongoDB', 'Redis', 'Datadog', 'React', 'GitHub Copilot'],
   },
   {
     company: 'Localiza',
@@ -84,7 +96,7 @@ export const experience: Experience[] = [
         'Modernized web systems, unifying access to records and saving the product team up to 2 hours of analysis per day.',
       ],
     },
-    tech: ['C#', '.NET Core', 'Microservices', 'SQL Server', 'JavaScript'],
+    tech: ['C#', '.NET Core', '.NET Framework', 'SQL Server', 'Datadog', 'React'],
   },
   {
     company: 'Líder Aviação',

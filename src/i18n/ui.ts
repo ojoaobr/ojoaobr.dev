@@ -10,7 +10,7 @@ export const htmlLang: Record<Lang, string> = { pt: 'pt-BR', en: 'en' };
 
 export const ui = {
   pt: {
-    'site.description': 'Portfólio de João Freitas — Engenheiro de Software backend (C#, .NET, AWS) em Belo Horizonte.',
+    'site.description': 'Portfólio de João Freitas — Engenheiro de Software backend (C#, .NET, AWS, Kafka) focado em modernização de legados e microsserviços, em Belo Horizonte.',
     'nav.about': 'Sobre',
     'nav.projects': 'Projetos',
     'nav.experience': 'Experiência',
@@ -30,6 +30,7 @@ export const ui = {
     'experience.present': 'Atual',
     'experience.via': 'Alocado via',
     'education.title': 'Formação',
+    'volunteering.title': 'Voluntariado e comunidade',
     'skills.title': 'Tecnologias',
     'blog.title': 'Blog',
     'blog.latest': 'Últimos posts',
@@ -42,7 +43,7 @@ export const ui = {
     'footer.built': 'Feito com Astro e Tailwind.',
   },
   en: {
-    'site.description': 'Portfolio of João Freitas — backend Software Engineer (C#, .NET, AWS) based in Belo Horizonte, Brazil.',
+    'site.description': 'Portfolio of João Freitas — backend Software Engineer (C#, .NET, AWS, Kafka) focused on legacy modernization and microservices, based in Belo Horizonte, Brazil.',
     'nav.about': 'About',
     'nav.projects': 'Projects',
     'nav.experience': 'Experience',
@@ -62,6 +63,7 @@ export const ui = {
     'experience.present': 'Present',
     'experience.via': 'Placed via',
     'education.title': 'Education',
+    'volunteering.title': 'Volunteering & community',
     'skills.title': 'Tech stack',
     'blog.title': 'Blog',
     'blog.latest': 'Latest posts',

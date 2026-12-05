@@ -1,6 +1,6 @@
 ---
 import { useTranslations, type Lang } from '../../i18n/ui';
-import { education, experience, skills } from '../../data/profile';
+import { education, experience, skills, volunteering } from '../../data/profile';
 import { formatMonth } from '../../lib/content';
 
 interface Props {
@@ -66,6 +66,22 @@ const t = useTranslations(lang);
           <p class="font-mono text-xs text-ink-500 dark:text-ink-400">{e.period}</p>
           <h3 class="mt-1 font-semibold">{e.school}</h3>
           <p class="mt-1 text-sm">{e.degree[lang]}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="section-title mt-16">{t('volunteering.title')}</h2>
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {
+      volunteering.map((v) => (
+        <li class="rounded-xl border border-ink-200 p-5 dark:border-ink-50/15">
+          <p class="font-mono text-xs text-ink-500 dark:text-ink-400">
+            {formatMonth(v.start, lang)} — {v.end ? formatMonth(v.end, lang) : t('experience.present')}
+          </p>
+          <h3 class="mt-1 font-semibold">{v.org}</h3>
+          <p class="text-xs text-ink-500 dark:text-ink-400">{v.role[lang]}</p>
+          <p class="mt-2 text-sm">{v.description[lang]}</p>
         </li>
       ))
     }
