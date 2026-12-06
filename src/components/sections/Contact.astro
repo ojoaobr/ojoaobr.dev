@@ -21,6 +21,16 @@ const t = useTranslations(lang);
       >
         {t('contact.email')}
       </a>
+      <a
+        href={profile.cv[lang]}
+        download
+        target="_blank"
+        rel="noopener"
+        type="application/pdf"
+        class="rounded-lg border border-ink-300 px-5 py-2.5 text-sm font-semibold transition hover:border-accent-500 hover:text-accent-700 dark:border-ink-50/30 dark:hover:text-accent-400"
+      >
+        {t('cv.download')}
+      </a>
       {
         profile.socials.map((s) => (
           <a href={s.href} target="_blank" rel="noopener noreferrer" class="link text-sm font-medium">

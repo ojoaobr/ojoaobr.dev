@@ -29,6 +29,16 @@ const t = useTranslations(lang);
     >
       {t('hero.cta.contact')}
     </a>
+    <a
+      href={profile.cv[lang]}
+      download
+      target="_blank"
+      rel="noopener"
+      type="application/pdf"
+      class="rounded-lg border border-ink-300 px-5 py-2.5 text-sm font-semibold transition hover:border-accent-500 hover:text-accent-700 dark:border-ink-50/30 dark:hover:text-accent-400"
+    >
+      {t('cv.download')}
+    </a>
   </div>
 
   <div class="mt-16">

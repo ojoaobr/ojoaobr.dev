@@ -13,33 +13,40 @@ export const profile = {
   } satisfies Localized,
   about: {
     pt: [
-      'Sou Engenheiro de Software backend com 5 anos de experiência construindo sistemas críticos na Localiza, a maior locadora de veículos da América Latina. Meu foco é modernizar sistemas legados e construir serviços de alto volume orientados a eventos.',
+      'Sou Engenheiro de Software backend com mais de 5 anos de experiência construindo sistemas críticos na Localiza, a maior locadora de veículos da América Latina. Meu foco é modernizar sistemas legados e construir serviços de alto volume orientados a eventos.',
       'Evoluí os sistemas de disponibilidade de frota em 3 países, com aumento de 40% na adoção; processo eventos em alto volume com RabbitMQ e Kafka; migrei monólitos para microsserviços (−85% no tempo de integração com o SAP) e liderei a migração de .NET Framework para .NET Core (até −15% no custo de hospedagem). No dia a dia também otimizo SQL Server e MongoDB, cuido da observabilidade com Datadog e corrijo vulnerabilidades críticas.',
       'Comecei como estagiário em React e evoluí para a engenharia backend corporativa, aplicando Clean e Hexagonal Architecture. Trabalho diariamente com times grandes usando Scrum e GitFlow.',
     ],
     en: [
-      "I'm a backend Software Engineer with 5 years building business-critical systems at Localiza, Latin America's largest car rental company. I focus on modernizing legacy systems and building high-volume, event-driven services.",
+      "I'm a backend Software Engineer with 5+ years building business-critical systems at Localiza, Latin America's largest car rental company. I focus on modernizing legacy systems and building high-volume, event-driven services.",
       "I've evolved fleet availability systems across 3 countries, growing adoption by 40%; I process high-volume events with RabbitMQ and Kafka; I migrated monoliths to microservices (−85% SAP integration time) and led the move from .NET Framework to .NET Core (up to −15% hosting cost). Day to day I also tune SQL Server and MongoDB, own observability with Datadog and remediate critical security vulnerabilities.",
       'I started as a React intern and grew into enterprise backend engineering, applying Clean and Hexagonal Architecture. I work daily with large teams using Scrum and GitFlow.',
     ],
   } satisfies Localized<string[]>,
   location: { pt: 'Belo Horizonte, MG — Brasil', en: 'Belo Horizonte, MG — Brazil' } satisfies Localized,
   email: { pt: 'contato@ojoaobr.dev', en: 'contact@ojoaobr.dev' } satisfies Localized,
+  /** PDFs servidos a partir de public/cv/ */
+  cv: { pt: '/cv/Joao_Freitas_Curriculo.pdf', en: '/cv/Joao_Freitas_Resume.pdf' } satisfies Localized,
   socials: [
     { label: 'GitHub', href: 'https://github.com/ojoaobr' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ojoaobr' },
   ],
 };
 
-export type Experience = {
-  company: string;
-  /** Ex.: consultoria por meio da qual a posição foi alocada */
-  via?: string;
-  role: Localized;
+export type Role = {
+  title: Localized;
+  /** Cliente para o qual o cargo foi exercido */
+  client?: string;
   start: string; // 'YYYY-MM'
   end?: string; // vazio = posição atual
   description?: Localized<string[]>;
   tech?: string[];
+};
+
+/** Um empregador com os cargos ocupados, do mais recente para o mais antigo. */
+export type Experience = {
+  company: string;
+  roles: Role[];
 };
 
 export const volunteering: { org: string; role: Localized; start: string; end?: string; description: Localized }[] = [
@@ -56,65 +63,67 @@ export const volunteering: { org: string; role: Localized; start: string; end?: 
 
 export const experience: Experience[] = [
   {
-    company: 'Localiza',
-    via: 'Framework Digital',
-    role: { pt: 'Engenheiro de Software', en: 'Software Engineer' },
-    start: '2023-11',
-    description: {
-      pt: [
-        'Liderei a evolução dos sistemas de disponibilidade da frota em 3 países da América Latina, aumentando em 40% a adoção dos sistemas de cálculo de disponibilidade.',
-        'Liderei 4 desenvolvedores na migração de grandes monólitos .NET Framework para microsserviços .NET Core, definindo a abordagem de migração, aplicando Hexagonal Architecture e SOLID e dando direcionamento técnico ao time — com até 15% menos custo de hospedagem e 25% de ganho de eficiência nos serviços.',
-        'Projetei e entreguei um cockpit de decisão que unificou 4 sistemas paralelos em 1, usado por 14 pessoas do time de produto e poupando cerca de 40 minutos por pessoa por dia (~9 horas diárias do time).',
-        'Corrigi vulnerabilidades de segurança de diversas severidades, incluindo críticas, em várias aplicações de produção, fortalecendo a segurança e a conformidade.',
-        'Automatizei um fluxo de processamento manual, poupando até 1 hora diária do time de negócio.',
-      ],
-      en: [
-        'Led the evolution of fleet availability systems across 3 Latin American countries, increasing adoption of the availability calculation systems by 40%.',
-        'Led 4 developers migrating large .NET Framework monoliths to .NET Core microservices — defining the migration approach, applying Hexagonal Architecture and SOLID, and providing technical guidance — yielding up to 15% lower hosting costs and 25% efficiency gains in services.',
-        'Designed and delivered a decision cockpit consolidating 4 parallel systems into 1, used by 14 people on the product team and saving about 40 minutes per person per day (~9 hours of team time daily).',
-        'Remediated security vulnerabilities of varying severity, including critical ones, across multiple production applications, strengthening security posture and compliance.',
-        'Automated a manual processing workflow, saving the business team up to 1 hour per day.',
-      ],
-    },
-    tech: ['C#', '.NET Core', '.NET Framework', 'AWS (EKS)', 'Docker', 'Kafka', 'RabbitMQ', 'SQL Server', 'MongoDB', 'Redis', 'Datadog', 'React', 'GitHub Copilot'],
-  },
-  {
-    company: 'Localiza',
-    via: 'Framework Digital',
-    role: { pt: 'Engenheiro de Software Júnior', en: 'Junior Software Engineer' },
-    start: '2021-07',
-    end: '2023-11',
-    description: {
-      pt: [
-        'Desenvolvi uma arquitetura de microsserviços para emissão de faturamento, eliminando a necessidade de um recurso dedicado à sustentação e aumentando em até 40% a eficiência da equipe.',
-        'Migrei projetos monolíticos para microsserviços, reduzindo em 85% o tempo de integração de registros com o SAP.',
-        'Modernizei sistemas web, unificando o acesso a registros e reduzindo em até 2 horas diárias o tempo de análise do time de produtos.',
-      ],
-      en: [
-        'Designed a microservices architecture for invoice issuing, removing the need for a dedicated support resource and improving team efficiency by up to 40%.',
-        'Migrated monolithic projects to microservices, cutting record integration time with SAP by 85%.',
-        'Modernized web systems, unifying access to records and saving the product team up to 2 hours of analysis per day.',
-      ],
-    },
-    tech: ['C#', '.NET Core', '.NET Framework', 'SQL Server', 'Datadog', 'React'],
-  },
-  {
-    company: 'Líder Aviação',
-    via: 'Framework Digital',
-    role: { pt: 'Estagiário em Engenharia de Software', en: 'Software Engineer Intern' },
-    start: '2021-04',
-    end: '2021-07',
-    description: {
-      pt: [
-        'Desenvolvi interfaces web responsivas com React, TypeScript e SCSS.',
-        'Integrei APIs RESTful para busca e renderização de dados nas aplicações front-end.',
-      ],
-      en: [
-        'Developed responsive web interfaces with React, TypeScript and SCSS.',
-        'Integrated RESTful APIs for data retrieval and rendering across front-end applications.',
-      ],
-    },
-    tech: ['React', 'TypeScript', 'SCSS', 'REST'],
+    company: 'Framework Digital',
+    roles: [
+      {
+        title: { pt: 'Engenheiro de Software', en: 'Software Engineer' },
+        client: 'Localiza',
+        start: '2023-11',
+        description: {
+          pt: [
+            'Liderei a evolução dos sistemas de disponibilidade da frota em 3 países da América Latina, aumentando em 40% a adoção dos sistemas de cálculo de disponibilidade.',
+            'Liderei 4 desenvolvedores na migração de grandes monólitos .NET Framework para microsserviços .NET Core, definindo a abordagem de migração, aplicando Hexagonal Architecture e SOLID e dando direcionamento técnico ao time — com até 15% menos custo de hospedagem e 25% de ganho de eficiência nos serviços.',
+            'Projetei e entreguei um cockpit de decisão que unificou 4 sistemas paralelos em 1, usado por 14 pessoas do time de produto e poupando cerca de 40 minutos por pessoa por dia (~9 horas diárias do time).',
+            'Corrigi vulnerabilidades de segurança de diversas severidades, incluindo críticas, em várias aplicações de produção, fortalecendo a segurança e a conformidade.',
+            'Automatizei um fluxo de processamento manual, poupando até 1 hora diária do time de produtos.',
+          ],
+          en: [
+            'Led the evolution of fleet availability systems across 3 Latin American countries, increasing adoption of the availability calculation systems by 40%.',
+            'Led 4 developers migrating large .NET Framework monoliths to .NET Core microservices — defining the migration approach, applying Hexagonal Architecture and SOLID, and providing technical guidance — yielding up to 15% lower hosting costs and 25% efficiency gains in services.',
+            'Designed and delivered a decision cockpit consolidating 4 parallel systems into 1, used by 14 people on the product team and saving about 40 minutes per person per day (~9 hours of team time daily).',
+            'Remediated security vulnerabilities of varying severity, including critical ones, across multiple production applications, strengthening security posture and compliance.',
+            'Automated a manual processing workflow, saving the product team up to 1 hour per day.',
+          ],
+        },
+        tech: ['C#', '.NET Core', '.NET Framework', 'AWS (EKS)', 'Docker', 'Kafka', 'RabbitMQ', 'SQL Server', 'MongoDB', 'Redis', 'Datadog', 'React', 'GitHub Copilot'],
+      },
+      {
+        title: { pt: 'Engenheiro de Software Júnior', en: 'Junior Software Engineer' },
+        client: 'Localiza',
+        start: '2021-07',
+        end: '2023-11',
+        description: {
+          pt: [
+            'Desenvolvi uma arquitetura de microsserviços para emissão de faturamento, eliminando a necessidade de um recurso dedicado à sustentação e aumentando em até 40% a eficiência da equipe.',
+            'Migrei projetos monolíticos para microsserviços, reduzindo em 85% o tempo de integração de registros com o SAP.',
+            'Modernizei sistemas web, unificando o acesso a registros e reduzindo em até 2 horas diárias o tempo de análise do time de produtos.',
+          ],
+          en: [
+            'Designed a microservices architecture for invoice issuing, removing the need for a dedicated support resource and improving team efficiency by up to 40%.',
+            'Migrated monolithic projects to microservices, cutting record integration time with SAP by 85%.',
+            'Modernized web systems, unifying access to records and saving the product team up to 2 hours of analysis per day.',
+          ],
+        },
+        tech: ['C#', '.NET Core', '.NET Framework', 'SQL Server', 'Datadog', 'React'],
+      },
+      {
+        title: { pt: 'Estagiário em Engenharia de Software', en: 'Software Engineering Intern' },
+        client: 'Líder Aviação',
+        start: '2021-04',
+        end: '2021-07',
+        description: {
+          pt: [
+            'Desenvolvi interfaces web responsivas com React, TypeScript e SCSS.',
+            'Integrei APIs RESTful para busca e renderização de dados nas aplicações front-end.',
+          ],
+          en: [
+            'Developed responsive web interfaces with React, TypeScript and SCSS.',
+            'Integrated RESTful APIs for data retrieval and rendering across front-end applications.',
+          ],
+        },
+        tech: ['React', 'TypeScript', 'SCSS', 'REST'],
+      },
+    ],
   },
 ];
 
@@ -129,6 +138,11 @@ export const education: { school: string; degree: Localized; period: string }[] 
     degree: { pt: 'Curso Técnico em Desenvolvimento Web e Mobile', en: 'Technical Course in Web and Mobile Development' },
     period: '2018 — 2020',
   },
+];
+
+export const spokenLanguages: { name: Localized; level: Localized }[] = [
+  { name: { pt: 'Português', en: 'Portuguese' }, level: { pt: 'Nativo', en: 'Native' } },
+  { name: { pt: 'Inglês', en: 'English' }, level: { pt: 'B1', en: 'B1' } },
 ];
 
 export const skills: { group: Localized; items: string[] }[] = [
