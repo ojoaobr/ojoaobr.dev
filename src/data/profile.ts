@@ -135,7 +135,7 @@ export const education: { school: string; degree: Localized; period: string }[] 
   },
   {
     school: 'Colégio COTEMIG',
-    degree: { pt: 'Curso Técnico em Desenvolvimento Web e Mobile', en: 'Technical Course in Web and Mobile Development' },
+    degree: { pt: 'Curso Técnico em Desenvolvimento Web e Mobile', en: 'Technical Diploma in Web and Mobile Development' },
     period: '2018 — 2020',
   },
 ];
