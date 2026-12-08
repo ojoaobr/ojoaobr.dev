@@ -20,6 +20,10 @@
 	# Assets do Astro têm hash no nome: cache longo
 	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
 
+	# Currículos mantêm o mesmo nome a cada versão: Cloudflare e navegador
+	# revalidam sempre (ETag/Last-Modified), então o PDF novo aparece logo após o deploy
+	header /cv/* Cache-Control "public, max-age=0, must-revalidate"
+
 	header {
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
