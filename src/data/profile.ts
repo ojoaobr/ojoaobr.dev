@@ -55,8 +55,8 @@ export const volunteering: { org: string; role: Localized; start: string; end?: 
     role: { pt: 'Participante voluntário · Grupo de estudos', en: 'Volunteer member · Study group' },
     start: '2026-03',
     description: {
-      pt: 'Grupo de estudos sobre tecnologias emergentes. Dedico parte do meu tempo livre a estudar, construir projetos pessoais e trocar conhecimento com outros desenvolvedores.',
-      en: 'Study group on emerging technologies. I spend part of my free time learning, building personal projects and sharing knowledge with other developers.',
+      pt: 'Grupo de estudos sobre novas tecnologias. Dedico parte do meu tempo livre a estudar, construir projetos pessoais e trocar conhecimento com outros desenvolvedores.',
+      en: 'Study group on new technologies. I spend part of my free time learning, building personal projects and sharing knowledge with other developers.',
     },
   },
 ];
