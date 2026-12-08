@@ -4,7 +4,7 @@
     "title": "Encomendas de Bolos",
     "description": {
       "pt": "Sistema de encomendas para uma confeitaria: clientes montam pedidos e consultam, editam ou cancelam por link seguro; a confeitaria gerencia catálogo, pagamentos via Pix, enquetes e o resumo de produção por data. E-mails com Transactional Outbox, testes de integração com PostgreSQL real e deploy automatizado com Docker e Caddy.",
-      "en": "Ordering system for a bakery: customers build orders and view, edit or cancel them through a secure link; the bakery manages the catalog, Pix payments, polls and a per-date production summary. Emails via a Transactional Outbox, integration tests against a real PostgreSQL and automated deployment with Docker and Caddy."
+      "en": "Ordering system for a bakery: customers build orders and view, edit or cancel them through a secure link; the bakery manages the catalog, Pix payments, polls and a per-date production summary. Emails sent through the Transactional Outbox pattern, integration tests against a real PostgreSQL database and automated deployment with Docker and Caddy."
     },
     "tags": ["C#", "ASP.NET Core", "EF Core", "PostgreSQL", "React", "TypeScript", "Docker"],
     "private": true,
@@ -18,7 +18,7 @@
       "pt": "Este portfólio: site estático bilíngue feito com Astro e Tailwind, hospedado em VPS própria.",
       "en": "This portfolio: a bilingual static site built with Astro and Tailwind, self-hosted on a VPS."
     },
-    "tags": ["Astro", "Tailwind", "Nginx"],
+    "tags": ["Astro", "Tailwind", "Caddy"],
     "repo": "https://github.com/ojoaobr/ojoaobr.dev",
     "demo": "https://ojoaobr.dev",
     "order": 2

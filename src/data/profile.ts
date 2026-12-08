@@ -14,13 +14,13 @@ export const profile = {
   about: {
     pt: [
       'Sou Engenheiro de Software backend com mais de 5 anos de experiência construindo sistemas críticos na Localiza, a maior locadora de veículos da América Latina. Meu foco é modernizar sistemas legados e construir serviços de alto volume orientados a eventos.',
-      'Evoluí os sistemas de disponibilidade de frota em 3 países, com aumento de 40% na adoção; processo eventos em alto volume com RabbitMQ e Kafka; migrei monólitos para microsserviços (−85% no tempo de integração com o SAP) e liderei a migração de .NET Framework para .NET Core (−15% no custo de hospedagem). No dia a dia também otimizo SQL Server e MongoDB, cuido da observabilidade com Datadog e corrijo vulnerabilidades críticas.',
+      'Evoluí os sistemas de disponibilidade de frota em 3 países, com aumento de 40% na adesão; processo eventos em alto volume com RabbitMQ e Kafka; migrei monólitos para microsserviços (−85% no tempo de integração com o SAP) e liderei a migração de .NET Framework para .NET Core (−15% no custo de hospedagem). No dia a dia também otimizo SQL Server e MongoDB, cuido da observabilidade com Datadog e corrijo vulnerabilidades críticas.',
       'Comecei como estagiário em React e evoluí para a engenharia backend corporativa, aplicando Clean e Hexagonal Architecture. Trabalho diariamente com times grandes usando Scrum e GitFlow.',
     ],
     en: [
       "I'm a backend Software Engineer with 5+ years building business-critical systems at Localiza, Latin America's largest car rental company. I focus on modernizing legacy systems and building high-volume, event-driven services.",
-      "I've evolved fleet availability systems across 3 countries, growing adoption by 40%; I process high-volume events with RabbitMQ and Kafka; I migrated monoliths to microservices (−85% SAP integration time) and led the move from .NET Framework to .NET Core (−15% hosting cost). Day to day I also tune SQL Server and MongoDB, own observability with Datadog and remediate critical security vulnerabilities.",
-      'I started as a React intern and grew into enterprise backend engineering, applying Clean and Hexagonal Architecture. I work daily with large teams using Scrum and GitFlow.',
+      "I've evolved fleet availability systems across 3 countries, growing adoption by 40%; I process high-volume events with RabbitMQ and Kafka; I migrated monoliths to microservices (−85% SAP integration time) and led the move from .NET Framework to .NET Core (−15% hosting costs). Day to day I also tune SQL Server and MongoDB, own observability with Datadog and remediate critical security vulnerabilities.",
+      'I started as a React intern and grew into enterprise backend engineering, applying Clean Architecture and Hexagonal Architecture. I work daily with large teams using Scrum and GitFlow.',
     ],
   } satisfies Localized<string[]>,
   location: { pt: 'Belo Horizonte, MG — Brasil', en: 'Belo Horizonte, MG — Brazil' } satisfies Localized,
@@ -71,16 +71,16 @@ export const experience: Experience[] = [
         start: '2023-11',
         description: {
           pt: [
-            'Liderei a evolução dos sistemas de disponibilidade da frota em 3 países da América Latina, aumentando em 40% a adoção dos sistemas de cálculo de disponibilidade.',
             'Liderei 4 desenvolvedores na migração de grandes monólitos .NET Framework para microsserviços .NET Core, definindo a abordagem de migração, aplicando Hexagonal Architecture e SOLID e dando direcionamento técnico ao time — com 15% menos custo de hospedagem e 25% de ganho de eficiência nos serviços.',
             'Desenvolvi um painel de apoio à decisão que unificou 4 sistemas paralelos em 1, usado por 14 pessoas do time de operações e poupando cerca de 40 minutos por pessoa por dia (~9 horas diárias do time).',
+            'Evoluí os sistemas de disponibilidade da frota em 3 países da América Latina, utilizando .NET, RabbitMQ, Redis e MongoDB, aumentando em 40% a adesão aos sistemas de cálculo de disponibilidade.',
             'Corrigi vulnerabilidades de segurança de diversas severidades, incluindo críticas, em várias aplicações de produção, fortalecendo a segurança e a conformidade.',
             'Automatizei um fluxo de processamento manual, poupando até 1 hora diária do time de operações.',
           ],
           en: [
-            'Led the evolution of fleet availability systems across 3 Latin American countries, increasing adoption of the availability calculation systems by 40%.',
-            'Led 4 developers migrating large .NET Framework monoliths to .NET Core microservices — defining the migration approach, applying Hexagonal Architecture and SOLID, and providing technical guidance — yielding 15% lower hosting costs and 25% efficiency gains in services.',
+            'Led 4 developers migrating large .NET Framework monoliths to .NET Core microservices — defining the migration approach, applying Hexagonal Architecture and SOLID principles, and providing technical guidance — yielding 15% lower hosting costs and 25% efficiency gains in services.',
             'Built a decision-support dashboard consolidating 4 parallel systems into 1, used by 14 people on the operations team and saving about 40 minutes per person per day (~9 hours of team time daily).',
+            'Evolved fleet availability systems across 3 Latin American countries using .NET, RabbitMQ, Redis, and MongoDB, increasing adoption of the availability calculation systems by 40%.',
             'Remediated security vulnerabilities of varying severity, including critical ones, across multiple production applications, strengthening security posture and compliance.',
             'Automated a manual processing workflow, saving the operations team up to 1 hour per day.',
           ],
