@@ -14,12 +14,12 @@ export const profile = {
   about: {
     pt: [
       'Sou Engenheiro de Software backend com mais de 5 anos de experiência construindo sistemas críticos na Localiza, a maior locadora de veículos da América Latina. Meu foco é modernizar sistemas legados e construir serviços de alto volume orientados a eventos.',
-      'Evoluí os sistemas de disponibilidade de frota em 3 países, com aumento de 40% na adoção; processo eventos em alto volume com RabbitMQ e Kafka; migrei monólitos para microsserviços (−85% no tempo de integração com o SAP) e liderei a migração de .NET Framework para .NET Core (até −15% no custo de hospedagem). No dia a dia também otimizo SQL Server e MongoDB, cuido da observabilidade com Datadog e corrijo vulnerabilidades críticas.',
+      'Evoluí os sistemas de disponibilidade de frota em 3 países, com aumento de 40% na adoção; processo eventos em alto volume com RabbitMQ e Kafka; migrei monólitos para microsserviços (−85% no tempo de integração com o SAP) e liderei a migração de .NET Framework para .NET Core (−15% no custo de hospedagem). No dia a dia também otimizo SQL Server e MongoDB, cuido da observabilidade com Datadog e corrijo vulnerabilidades críticas.',
       'Comecei como estagiário em React e evoluí para a engenharia backend corporativa, aplicando Clean e Hexagonal Architecture. Trabalho diariamente com times grandes usando Scrum e GitFlow.',
     ],
     en: [
       "I'm a backend Software Engineer with 5+ years building business-critical systems at Localiza, Latin America's largest car rental company. I focus on modernizing legacy systems and building high-volume, event-driven services.",
-      "I've evolved fleet availability systems across 3 countries, growing adoption by 40%; I process high-volume events with RabbitMQ and Kafka; I migrated monoliths to microservices (−85% SAP integration time) and led the move from .NET Framework to .NET Core (up to −15% hosting cost). Day to day I also tune SQL Server and MongoDB, own observability with Datadog and remediate critical security vulnerabilities.",
+      "I've evolved fleet availability systems across 3 countries, growing adoption by 40%; I process high-volume events with RabbitMQ and Kafka; I migrated monoliths to microservices (−85% SAP integration time) and led the move from .NET Framework to .NET Core (−15% hosting cost). Day to day I also tune SQL Server and MongoDB, own observability with Datadog and remediate critical security vulnerabilities.",
       'I started as a React intern and grew into enterprise backend engineering, applying Clean and Hexagonal Architecture. I work daily with large teams using Scrum and GitFlow.',
     ],
   } satisfies Localized<string[]>,
@@ -72,15 +72,15 @@ export const experience: Experience[] = [
         description: {
           pt: [
             'Liderei a evolução dos sistemas de disponibilidade da frota em 3 países da América Latina, aumentando em 40% a adoção dos sistemas de cálculo de disponibilidade.',
-            'Liderei 4 desenvolvedores na migração de grandes monólitos .NET Framework para microsserviços .NET Core, definindo a abordagem de migração, aplicando Hexagonal Architecture e SOLID e dando direcionamento técnico ao time — com até 15% menos custo de hospedagem e 25% de ganho de eficiência nos serviços.',
-            'Projetei e entreguei um cockpit de decisão que unificou 4 sistemas paralelos em 1, usado por 14 pessoas do time de operações e poupando cerca de 40 minutos por pessoa por dia (~9 horas diárias do time).',
+            'Liderei 4 desenvolvedores na migração de grandes monólitos .NET Framework para microsserviços .NET Core, definindo a abordagem de migração, aplicando Hexagonal Architecture e SOLID e dando direcionamento técnico ao time — com 15% menos custo de hospedagem e 25% de ganho de eficiência nos serviços.',
+            'Desenvolvi um painel de apoio à decisão que unificou 4 sistemas paralelos em 1, usado por 14 pessoas do time de operações e poupando cerca de 40 minutos por pessoa por dia (~9 horas diárias do time).',
             'Corrigi vulnerabilidades de segurança de diversas severidades, incluindo críticas, em várias aplicações de produção, fortalecendo a segurança e a conformidade.',
             'Automatizei um fluxo de processamento manual, poupando até 1 hora diária do time de operações.',
           ],
           en: [
             'Led the evolution of fleet availability systems across 3 Latin American countries, increasing adoption of the availability calculation systems by 40%.',
-            'Led 4 developers migrating large .NET Framework monoliths to .NET Core microservices — defining the migration approach, applying Hexagonal Architecture and SOLID, and providing technical guidance — yielding up to 15% lower hosting costs and 25% efficiency gains in services.',
-            'Designed and delivered a decision cockpit consolidating 4 parallel systems into 1, used by 14 people on the operations team and saving about 40 minutes per person per day (~9 hours of team time daily).',
+            'Led 4 developers migrating large .NET Framework monoliths to .NET Core microservices — defining the migration approach, applying Hexagonal Architecture and SOLID, and providing technical guidance — yielding 15% lower hosting costs and 25% efficiency gains in services.',
+            'Built a decision-support dashboard consolidating 4 parallel systems into 1, used by 14 people on the operations team and saving about 40 minutes per person per day (~9 hours of team time daily).',
             'Remediated security vulnerabilities of varying severity, including critical ones, across multiple production applications, strengthening security posture and compliance.',
             'Automated a manual processing workflow, saving the operations team up to 1 hour per day.',
           ],
@@ -94,12 +94,12 @@ export const experience: Experience[] = [
         end: '2023-11',
         description: {
           pt: [
-            'Desenvolvi uma arquitetura de microsserviços para emissão de faturamento, eliminando a necessidade de um recurso dedicado à sustentação e aumentando em até 40% a eficiência da equipe.',
+            'Projetei uma arquitetura de microsserviços para emissão de faturamento, eliminando a necessidade de um profissional dedicado à sustentação e aumentando em até 40% a eficiência da equipe.',
             'Migrei projetos monolíticos para microsserviços, reduzindo em 85% o tempo de integração de registros com o SAP.',
             'Modernizei sistemas web, unificando o acesso a registros e reduzindo em até 2 horas diárias o tempo de análise do time de operações.',
           ],
           en: [
-            'Designed a microservices architecture for invoice issuing, removing the need for a dedicated support resource and improving team efficiency by up to 40%.',
+            'Designed a microservices architecture for invoicing, removing the need for a dedicated production support engineer and improving team efficiency by up to 40%.',
             'Migrated monolithic projects to microservices, cutting record integration time with SAP by 85%.',
             'Modernized web systems, unifying access to records and saving the operations team up to 2 hours of analysis per day.',
           ],
@@ -142,15 +142,15 @@ export const education: { school: string; degree: Localized; period: string }[] 
 
 export const spokenLanguages: { name: Localized; level: Localized }[] = [
   { name: { pt: 'Português', en: 'Portuguese' }, level: { pt: 'Nativo', en: 'Native' } },
-  { name: { pt: 'Inglês', en: 'English' }, level: { pt: 'B1', en: 'B1' } },
+  { name: { pt: 'Inglês', en: 'English' }, level: { pt: 'Intermediário (B1)', en: 'Intermediate (B1)' } },
 ];
 
 export const skills: { group: Localized; items: string[] }[] = [
   { group: { pt: 'Backend', en: 'Backend' }, items: ['C#', '.NET Core', '.NET Framework', 'ASP.NET', 'Python'] },
   { group: { pt: 'Mensageria e dados', en: 'Messaging & data' }, items: ['RabbitMQ', 'Kafka', 'SQL Server', 'Oracle', 'MySQL', 'MongoDB', 'Redis'] },
-  { group: { pt: 'Cloud e infraestrutura', en: 'Cloud & infrastructure' }, items: ['AWS', 'Amazon EKS', 'Docker', 'Terraform', 'Apigee', 'Azure DevOps', 'CI/CD'] },
+  { group: { pt: 'Cloud e infraestrutura', en: 'Cloud & infrastructure' }, items: ['AWS', 'Amazon EKS', 'Docker', 'Terraform', 'Azure DevOps', 'CI/CD'] },
   { group: { pt: 'Observabilidade e testes', en: 'Observability & testing' }, items: ['Datadog', 'Grafana', 'xUnit', 'Gatling'] },
-  { group: { pt: 'Frontend', en: 'Frontend' }, items: ['React', 'TypeScript', 'JavaScript', 'SCSS'] },
+  { group: { pt: 'Frontend', en: 'Frontend' }, items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'SCSS'] },
   { group: { pt: 'Arquitetura e práticas', en: 'Architecture & practices' }, items: ['Clean Architecture', 'Hexagonal Architecture', 'SOLID', 'Microservices', 'Scrum', 'Kanban', 'GitFlow'] },
   { group: { pt: 'IA', en: 'AI' }, items: ['Claude', 'GitHub Copilot', 'AI-assisted development'] },
 ];
