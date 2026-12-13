@@ -24,7 +24,7 @@ const blog = defineCollection({
 const projects = defineCollection({
   loader: file('./src/content/projects.json'),
   schema: z.object({
-    title: z.string(),
+    title: localized,
     description: localized,
     tags: z.array(z.string()),
     repo: z.url().optional(),

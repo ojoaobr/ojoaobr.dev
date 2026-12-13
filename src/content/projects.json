@@ -1,7 +1,7 @@
 [
   {
     "id": "bolos",
-    "title": "Encomendas de Bolos",
+    "title": { "pt": "Encomendas de Bolos", "en": "Cake Orders" },
     "description": {
       "pt": "Sistema de encomendas para uma confeitaria: clientes montam pedidos e consultam, editam ou cancelam por link seguro; a confeitaria gerencia catálogo, pagamentos via Pix, enquetes e o resumo de produção por data. E-mails com Transactional Outbox, testes de integração com PostgreSQL real e deploy automatizado com Docker e Caddy.",
       "en": "Ordering system for a bakery: customers build orders and view, edit or cancel them through a secure link; the bakery manages the catalog, Pix payments, polls and a per-date production summary. Emails sent through the Transactional Outbox pattern, integration tests against a real PostgreSQL database and automated deployment with Docker and Caddy."
@@ -13,7 +13,7 @@
   },
   {
     "id": "ojoaobr-dev",
-    "title": "ojoaobr.dev",
+    "title": { "pt": "ojoaobr.dev", "en": "ojoaobr.dev" },
     "description": {
       "pt": "Este portfólio: site estático bilíngue feito com Astro e Tailwind, hospedado em VPS própria.",
       "en": "This portfolio: a bilingual static site built with Astro and Tailwind, self-hosted on a VPS."
@@ -25,7 +25,7 @@
   },
   {
     "id": "leetcode",
-    "title": "LeetCode",
+    "title": { "pt": "LeetCode", "en": "LeetCode" },
     "description": {
       "pt": "Minhas soluções de problemas do LeetCode em C#, seguindo o NeetCode 150 agrupado por padrão. Cada problema tem uma nota com a ideia, o código, a complexidade e o que eu errei — o objetivo é aprender padrões, não colecionar problemas resolvidos.",
       "en": "My LeetCode solutions in C#, following the NeetCode 150 grouped by pattern. Each problem has a note with the idea, the code, the complexity and what I got wrong — the goal is to learn patterns, not to collect solved problems."

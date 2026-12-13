@@ -18,7 +18,7 @@ const projects = await getProjects();
       projects.map(({ data }) => (
         <li class="group flex flex-col rounded-xl border border-ink-200 p-5 transition hover:border-accent-500/60 hover:shadow-sm dark:border-ink-50/15">
           <h3 class="flex items-center gap-2 font-semibold">
-            {data.title}
+            {data.title[lang]}
             {data.featured && <span class="size-1.5 rounded-full bg-accent-500" aria-hidden="true" />}
           </h3>
           <p class="mt-2 flex-1 text-sm">{data.description[lang]}</p>
