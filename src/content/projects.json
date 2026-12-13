@@ -33,5 +33,16 @@
     "tags": ["C#", "Algorithms", "Data Structures"],
     "repo": "https://github.com/ojoaobr/leetcode",
     "order": 3
+  },
+  {
+    "id": "grokking-algorithms",
+    "title": { "pt": "Entendendo Algoritmos em C#", "en": "Grokking Algorithms in C#" },
+    "description": {
+      "pt": "Anotações e exercícios do livro Entendendo Algoritmos (Aditya Bhargava), resolvidos em C#. Cada tema — de busca binária e recursão a grafos, Dijkstra e programação dinâmica — tem uma nota com a ideia, a complexidade, a implementação comentada, os exercícios do capítulo e o que o .NET já oferece. Em andamento.",
+      "en": "Notes and exercises from the book Grokking Algorithms (Aditya Bhargava), solved in C#. Each topic — from binary search and recursion to graphs, Dijkstra and dynamic programming — has a note with the idea, the complexity, a commented implementation, the chapter's exercises and what .NET already provides. In progress."
+    },
+    "tags": ["C#", "Algorithms", "Data Structures"],
+    "repo": "https://github.com/ojoaobr/grokking_algorithms",
+    "order": 4
   }
 ]
